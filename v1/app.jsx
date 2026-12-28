@@ -863,7 +863,7 @@ function App() {
                         {[
                           { id:"measured", label:"Measured", col:C.green, bg:C.greenDim },
                           { id:"loose",    label:"Loose",    col:C.amber, bg:C.amberDim },
-                          { id:"freefall", label:"Freefall", col:C.red,   bg:"#450a0a" },
+                          { id:"freefall", label:"Out of control", col:C.red,   bg:"#450a0a" },
                         ].map(opt=>{
                           const active = tlog.quality === opt.id;
                           return (
