@@ -47,6 +47,13 @@ const TRIGGER_GROUPS = [
   { id:"thoughts", label:"Thoughts", items:[
     { id:"voice",   label:"The gambler's voice telling me to" },
     { id:"cracked", label:"I think I've cracked it" },
+    { id:"reward",     label:"Reward" },
+    { id:"boredom",    label:"Boredom" },
+    { id:"anger",      label:"Anger" },
+    { id:"pointless",  label:"Pointlessness" },
+    { id:"escapefeel", label:"Escape" },
+    { id:"worthless",  label:"Worthlessness" },
+    { id:"avoidance",  label:"Avoidance" },
   ]},
   { id:"situation", label:"Situation", items:[
     { id:"alone",      label:"Alone at home" },
@@ -76,6 +83,8 @@ const STOPPER_GROUPS = [
     { id:"unhealthy",   label:"Know it's unhealthy" },
     { id:"leadstomore", label:"One bet leads to another" },
     { id:"mentalhealth", label:"Impact on mental health" },
+    { id:"rathspend",   label:"Rather spend money on something else" },
+    { id:"healthyadult", label:"Awareness / healthy adult" },
   ]},
   { id:"actions", label:"Actions", items:[
     { id:"exercise",    label:"Exercise" },
