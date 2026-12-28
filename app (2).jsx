@@ -13,47 +13,93 @@ const ALL_CATEGORIES = [
   { id: "lottery",    label: "Lottery/scratchcards"  },
 ];
 
-const TRIGGERS_EMOTIONAL = [
-  { id: "boredom",    label: "Boredom/Loneliness"    },
-  { id: "pointless",  label: "Pointlessness"         },
-  { id: "worthless",  label: "Worthlessness"         },
-  { id: "avoidance",  label: "Avoidance"             },
-  { id: "reward",     label: "Reward"                },
-  { id: "emotional",  label: "Emotional deprivation" },
-  { id: "escape",     label: "Escape"                },
-  { id: "anger",      label: "Anger"                 },
+const TRIGGER_GROUPS = [
+  { id:"marketing", label:"Marketing", items:[
+    { id:"ad_social",  label:"Bookmaker ad on social media" },
+    { id:"ad_tv",      label:"Bookmaker ad on TV" },
+    { id:"ad_other",   label:"Bookmaker ad elsewhere (radio, billboard, sponsorship)" },
+    { id:"tipster_ad", label:"Tipster ad or post" },
+    { id:"promo",      label:"Promo, free bet or offer (email, text, app)" },
+    { id:"app_notif",  label:"Gambling app notification" },
+  ]},
+  { id:"people", label:"People", items:[
+    { id:"friend",    label:"Friend had a bet or talked about betting" },
+    { id:"family",    label:"Family member had a bet or talked about betting" },
+    { id:"tip",       label:"Received a tip" },
+    { id:"strangers", label:"Saw or overheard other people betting" },
+    { id:"bigwin",    label:"Saw someone else's big win" },
+    { id:"convo",     label:"Somewhere betting is part of the conversation" },
+  ]},
+  { id:"events", label:"Events and content", items:[
+    { id:"event_tv",     label:"Big event on TV or online (match, race, tournament)" },
+    { id:"event_attend", label:"Attending an event in person (racecourse, football, casino)" },
+    { id:"bet_tv",       label:"Betting shown on TV" },
+    { id:"spotted",      label:"Spotted a price or selection I fancied" },
+  ]},
+  { id:"money", label:"Money", items:[
+    { id:"needmoney", label:"Specific money need (rent, a debt)" },
+    { id:"fixall",    label:"Money would fix things" },
+    { id:"winback",   label:"Win it back" },
+    { id:"paid",      label:"Just got paid / money to spend" },
+    { id:"funds",     label:"Funds or a free bet sitting in an account" },
+    { id:"reset",     label:"Accounts or limits reset" },
+  ]},
+  { id:"thoughts", label:"Thoughts", items:[
+    { id:"voice",   label:"The gambler's voice telling me to" },
+    { id:"cracked", label:"I think I've cracked it" },
+    { id:"reward",     label:"Reward" },
+    { id:"boredom",    label:"Boredom" },
+    { id:"anger",      label:"Anger" },
+    { id:"pointless",  label:"Pointlessness" },
+    { id:"escapefeel", label:"Escape" },
+    { id:"worthless",  label:"Worthlessness" },
+    { id:"avoidance",  label:"Avoidance" },
+  ]},
+  { id:"situation", label:"Situation", items:[
+    { id:"alone",      label:"Alone at home" },
+    { id:"downtime",   label:"Nothing to do / downtime" },
+    { id:"escape",     label:"Wanting a break or escape from something" },
+    { id:"alcohol",    label:"Alcohol" },
+    { id:"drugs",      label:"Drugs" },
+    { id:"passing",    label:"Passing a betting shop or arcade" },
+  ]},
 ];
 
-const TRIGGERS_GAMBLING = [
-  { id: "winitback",  label: "Win it back"       },
-  { id: "cracked",    label: "Cracked the code"  },
-  { id: "event",      label: "Event driven"      },
-  { id: "challenge",  label: "Challenge/Prove it"},
-  { id: "thefix",     label: "Financial Fantasy" },
-  { id: "easymoney",  label: "Account Availability" },
-  { id: "cashneed",   label: "Cash is King"      },
-  { id: "toofargone", label: "Too far gone"      },
-];
-
-const STOPPERS = [
-  { id: "streak",      label: "Streak"                    },
-  { id: "notgoodbet",  label: "Not a strong enough bet"   },
-  { id: "busy",        label: "Busy"                      },
-  { id: "accountable", label: "Accountability"            },
-  { id: "finreal",     label: "Financial reality"         },
-  { id: "lifetloss",   label: "Lifetime losses"           },
-  { id: "walkedaway",  label: "Walked away"               },
-  { id: "timeran",     label: "Time ran out"              },
-  { id: "calledsomeo", label: "Called someone"            },
-  { id: "dontreally",  label: "Don't really want to bet"  },
-  { id: "gamblor",     label: "Gamblor"                   },
-  { id: "flyingblind", label: "Flying blind"              },
+const STOPPER_GROUPS = [
+  { id:"circumstances", label:"Circumstances", items:[
+    { id:"busy",      label:"Busy" },
+    { id:"eventover", label:"Event started or over" },
+    { id:"nomoney",   label:"No funds/accounts available" },
+    { id:"flyingblind", label:"No research" },
+  ]},
+  { id:"mindset", label:"Mindset", items:[
+    { id:"streak",      label:"Keep the streak" },
+    { id:"accountable", label:"Accountability" },
+    { id:"finreal",     label:"Watching my finances" },
+    { id:"lifetloss",   label:"Lifetime losses" },
+    { id:"dontreally",  label:"No real desire to bet" },
+    { id:"notgoodbet",  label:"Odds not appealing" },
+    { id:"gamblor",     label:"Recognised gambler voice" },
+    { id:"unhealthy",   label:"Know it's unhealthy" },
+    { id:"leadstomore", label:"One bet leads to another" },
+    { id:"mentalhealth", label:"Impact on mental health" },
+    { id:"rathspend",   label:"Rather spend money on something else" },
+    { id:"healthyadult", label:"Awareness / healthy adult" },
+  ]},
+  { id:"actions", label:"Actions", items:[
+    { id:"exercise",    label:"Exercise" },
+    { id:"read",        label:"Read" },
+    { id:"cinema",      label:"Cinema" },
+    { id:"cook",        label:"Cook" },
+    { id:"calledsomeo", label:"Call someone" },
+    { id:"otheractivity", label:"Other enjoyable activity" },
+  ]},
 ];
 
 const INITIAL_PB   = 7;
-const STORAGE_KEY  = "aware_v1_logs";
-const ACCOUNTS_KEY = "aware_v1_accounts";
-const PROFILE_KEY  = "aware_v1_profile";
+const STORAGE_KEY  = "aware_v2_logs";
+const ACCOUNTS_KEY = "aware_v2_accounts";
+const PROFILE_KEY  = "aware_v2_profile";
 
 const ALL_BOOKMAKERS = [
   { id:"bet365",      label:"Bet365"       },
@@ -72,7 +118,7 @@ const ALL_BOOKMAKERS = [
   { id:"betmgm",      label:"BetMGM"       },
 ];
 
-const DEFAULT_PROFILE = { onboarded:false, startDate:null, cats:[], customCats:[], savingsMode:"category", rates:{}, totalRate:"", bookies:[], focus:null };
+const DEFAULT_PROFILE = { onboarded:false, startDate:null, cats:[], customCats:[], triggers:[], customTriggers:[], savingsMode:"category", rates:{}, totalRate:"", bookies:[], focus:null };
 function loadProfile() {
   try { const r = localStorage.getItem(PROFILE_KEY); return r ? { ...DEFAULT_PROFILE, ...JSON.parse(r) } : DEFAULT_PROFILE; }
   catch { return DEFAULT_PROFILE; }
@@ -165,8 +211,11 @@ const NAV_ITEMS = [
 function App() {
   const [profile, setProfile]       = useState(loadProfile);
   const [addingCat, setAddingCat]   = useState(false);
+  const [showOther, setShowOther]   = useState(false);
+  const [pendingRate, setPendingRate] = useState(null);
   const [newCatName, setNewCatName] = useState("");
   const [resetStep, setResetStep]   = useState(0);
+  const [backfill, setBackfill]     = useState(false);
   const [logs, setLogs]             = useState(loadData);
   const [accounts, setAccounts]     = useState(loadAccounts);
   const [tab, setTab]               = useState("dashboard");
@@ -206,8 +255,26 @@ function App() {
     setLogs(p => {
       const ex = p[dateStr] || { gfd:false, cats:[], urge:false, triggers:[] };
       const cats = ex.cats?.includes(catId) ? ex.cats.filter(c=>c!==catId) : [...(ex.cats||[]), catId];
-      return { ...p, [dateStr]: { ...ex, gfd:false, cats } };
+      return { ...p, [dateStr]: { ...ex, gfd:false, cats, urge: cats.length > 0 ? true : ex.urge } };
     });
+  }
+  function addCatFromTrack(dateStr, catId) {
+    const known = profile.cats.includes(catId);
+    if (!known) setProfile(p => ({ ...p, cats:[...p.cats, catId], catAdded:{ ...(p.catAdded||{}), [catId]: dateStr } }));
+    setLogs(p => {
+      const ex = p[dateStr] || { gfd:false, cats:[], urge:false, triggers:[] };
+      const cats = ex.cats?.includes(catId) ? ex.cats : [...(ex.cats||[]), catId];
+      return { ...p, [dateStr]: { ...ex, gfd:false, cats, urge:true } };
+    });
+    setShowOther(false);
+    if (!known && savingsMode === "category") setPendingRate(catId);
+  }
+  function savePendingRate(skip) {
+    const el = document.getElementById("pendingRateInput");
+    const v = el ? el.value : "";
+    const id = pendingRate;
+    if (!skip && id && parseFloat(v) > 0) setProfile(p => ({ ...p, rates:{ ...p.rates, [id]: v } }));
+    setPendingRate(null);
   }
   function setUrge(dateStr, val) {
     setLogs(p => {
@@ -291,7 +358,9 @@ function App() {
   function catSavings(catId, from, to) {
     const rate = rateOf(catId);
     if (!rate) return null;
-    let free = 0, d = from > START_DATE ? from : START_DATE;
+    const added = (profile.catAdded && profile.catAdded[catId]) || START_DATE;
+    const first = added > START_DATE ? added : START_DATE;
+    let free = 0, d = from > first ? from : first;
     while (d <= to && d <= TODAY) {
       const log = logs[d];
       if (!log || !log.cats || !log.cats.includes(catId)) free++;
@@ -306,7 +375,7 @@ function App() {
   }
   function doReset() {
     setLogs({}); setAccounts({});
-    setProfile({ ...DEFAULT_PROFILE, cats:[], customCats:[], rates:{}, bookies:[] });
+    setProfile({ ...DEFAULT_PROFILE, cats:[], customCats:[], triggers:[], customTriggers:[], rates:{}, bookies:[] });
     setResetStep(0); setAddingCat(false); setNewCatName("");
     setTab("dashboard"); setTrackDate(todayKey());
   }
@@ -321,6 +390,10 @@ function App() {
       return { ...p, customCats:[...(p.customCats||[]), { id, label:name }], cats:[...p.cats, id] };
     });
     setNewCatName(""); setAddingCat(false);
+  }
+  function allTriggerGroups() {
+    return [...TRIGGER_GROUPS, { id:"mine", label:"My own", items:(profile.customTriggers || []) }]
+      .filter(g => g.items.length > 0);
   }
   function removeCustomCat(id) {
     setProfile(p => ({ ...p, customCats:(p.customCats||[]).filter(c=>c.id!==id),
@@ -563,8 +636,12 @@ function App() {
           </div>
           {renderProfileEditor()}
           <button disabled={!canStart}
-            onClick={()=>setProfile(p=>({ ...p, onboarded:true, startDate:p.startDate||todayKey(),
-              focus: p.cats.includes(p.focus) ? p.focus : null }))}
+            onClick={()=>{
+              const sd = profile.startDate || todayKey();
+              setProfile(p=>({ ...p, onboarded:true, startDate:sd,
+                focus: p.cats.includes(p.focus) ? p.focus : null }));
+              if (sd < todayKey()) { setBackfill(true); setTrackDate(sd); setTab("track"); }
+            }}
             style={{ width:"100%", padding:13, borderRadius:12, border:"none",
               background:canStart?C.accent:C.border, color:canStart?"#fff":C.muted,
               fontSize:13, fontWeight:700, cursor:canStart?"pointer":"default" }}>
@@ -780,6 +857,146 @@ function App() {
     function saveNotes(val) {
       setLogs(p=>({ ...p, [trackDate]:{ ...p[trackDate]||{gfd:false,cats:[],urge:true,triggers:[]}, notes:val } }));
     }
+    const betDay = !tlog.gfd && !!(tlog.cats && tlog.cats.length > 0);
+    const divider = <div style={{ height:1, background:C.border, margin:"4px 0 14px" }}/>;
+
+    const strengthBlock = (
+      <>
+        <div style={base.label}>Strength of urge</div>
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:7, marginBottom:14 }}>
+          {[
+            { val:1, label:"1", desc:"Minor",    col:C.green, bg:C.greenDim },
+            { val:2, label:"2", desc:"Moderate", col:C.amber, bg:C.amberDim },
+            { val:3, label:"3", desc:"Strong",   col:C.red,   bg:"#450a0a"  },
+          ].map(opt=>{
+            const active = tlog.urgeStrength === opt.val;
+            return (
+              <button key={opt.val}
+                onClick={()=>setLogs(p=>({
+                  ...p, [trackDate]:{ ...p[trackDate]||{gfd:false,cats:[],urge:true,triggers:[]},
+                    urgeStrength: active ? null : opt.val }
+                }))}
+                style={{ padding:"5px 8px", borderRadius:10,
+                  border:`1px solid ${active?opt.col:C.border}`,
+                  background:active?opt.bg:C.card,
+                  color:active?opt.col:C.muted2,
+                  fontSize:13, fontWeight:active?700:400,
+                  cursor:"pointer", textAlign:"center" }}>
+                <div style={{ fontWeight:700, fontSize:14 }}>{opt.label}</div>
+                <div style={{ fontSize:9, opacity:0.8 }}>{opt.desc}</div>
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+
+    const triggersBlock = (
+      <>
+        <div style={base.label}>{betDay ? "What triggered it?" : "Triggers"}</div>
+        {allTriggerGroups().map(g=>(
+          <div key={g.id}>
+            <div style={{ fontSize:10, color:C.muted, marginBottom:6,
+              textTransform:"uppercase", letterSpacing:"0.5px" }}>{g.label}</div>
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6, marginBottom:12 }}>
+              {g.items.map(t=>{
+                const active = tlog.triggers?.includes(t.id);
+                return (
+                  <button key={t.id} onClick={()=>toggleTrigger(trackDate,t.id)}
+                    style={{ padding:"9px 12px", borderRadius:9,
+                      border:`1px solid ${active?C.red:C.border}`,
+                      background:active?"#450a0a":C.card, color:active?C.red:C.muted2,
+                      fontSize:11, fontWeight:active?600:400, cursor:"pointer", textAlign:"left" }}>
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        <div style={{ height:6 }}/>
+      </>
+    );
+
+    const qualityBlock = (
+      <>
+        <div style={base.label}>How did it go?</div>
+        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:7, marginBottom:14 }}>
+          {[
+            { id:"measured", label:"Measured", col:C.green, bg:C.greenDim },
+            { id:"loose",    label:"Loose",    col:C.amber, bg:C.amberDim },
+            { id:"freefall", label:"Freefall", col:C.red,   bg:"#450a0a" },
+          ].map(opt=>{
+            const active = tlog.quality === opt.id;
+            return (
+              <button key={opt.id}
+                onClick={()=>setLogs(p=>({
+                  ...p,
+                  [trackDate]:{ ...p[trackDate]||{gfd:false,cats:[],urge:false,triggers:[]},
+                    quality: active ? null : opt.id }
+                }))}
+                style={{ padding:"10px 8px", borderRadius:10,
+                  border:`1px solid ${active?opt.col:C.border}`,
+                  background:active?opt.bg:C.card,
+                  color:active?opt.col:C.muted2,
+                  fontSize:12, fontWeight:active?700:400,
+                  cursor:"pointer", textAlign:"center" }}>
+                <div style={{ fontWeight:700 }}>{opt.label}</div>
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+
+    const stoppersBlock = (
+      <>
+        <div style={base.label}>What stopped me?</div>
+        {STOPPER_GROUPS.map(g=>(
+          <div key={g.id}>
+            <div style={{ fontSize:10, color:C.muted, marginBottom:6,
+              textTransform:"uppercase", letterSpacing:"0.5px" }}>{g.label}</div>
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6, marginBottom:12 }}>
+              {g.items.map(s=>{
+                const active = tlog.stoppers?.includes(s.id);
+                return (
+                  <button key={s.id} onClick={()=>toggleStopper(trackDate,s.id)}
+                    style={{ padding:"9px 12px", borderRadius:9,
+                      border:`1px solid ${active?C.green:C.border}`,
+                      background:active?C.greenDim:C.card, color:active?C.green:C.muted2,
+                      fontSize:11, fontWeight:active?600:400, cursor:"pointer", textAlign:"left" }}>
+                    {s.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        <div style={{ height:2 }}/>
+      </>
+    );
+
+    const notesBlock = (
+      <>
+        <div style={{ height:1, background:C.border, margin:"4px 0 14px" }}/>
+        <div style={base.label}>Notes</div>
+        <textarea
+          maxLength={500}
+          value={localNotes}
+          onChange={e=>setLocalNotes(e.target.value)}
+          onBlur={e=>saveNotes(e.target.value)}
+          placeholder="Add any context or thoughts..."
+          style={{ width:"100%", minHeight:80, padding:"10px 12px",
+            background:C.card, border:`1px solid ${C.border}`, borderRadius:10,
+            color:C.text, fontSize:13, fontFamily:"inherit", resize:"vertical",
+            outline:"none", lineHeight:1.5 }}
+        />
+        <div style={{ fontSize:10, color:C.muted, textAlign:"right", marginTop:4, marginBottom:12 }}>
+          {localNotes.length} / 500
+        </div>
+      </>
+    );
+
     return (
       <>
         <div style={base.header}>
@@ -834,177 +1051,93 @@ function App() {
               </button>
 
               {!tlog.gfd && (
-                <>
-                  <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:7, marginBottom:14 }}>
-                    {CATEGORIES.map(cat=>{
-                      const active = tlog.cats?.includes(cat.id);
-                      return (
-                        <button key={cat.id} onClick={()=>toggleCat(trackDate,cat.id)}
-                          style={{ padding:"11px 12px", borderRadius:10,
-                            border:`1px solid ${active?C.red:C.border}`,
-                            background:active?"#450a0a":C.card, color:active?C.red:C.muted2,
-                            fontSize:12, fontWeight:active?600:400, cursor:"pointer", textAlign:"left" }}>
-                          {cat.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {tlog.cats?.length > 0 && (
-                    <>
-                      <div style={{ height:1, background:C.border, margin:"4px 0 14px" }}/>
-                      <div style={base.label}>How did it go?</div>
-                      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:7, marginBottom:14 }}>
-                        {[
-                          { id:"measured", label:"Measured", col:C.green, bg:C.greenDim },
-                          { id:"loose",    label:"Loose",    col:C.amber, bg:C.amberDim },
-                          { id:"freefall", label:"Freefall", col:C.red,   bg:"#450a0a" },
-                        ].map(opt=>{
-                          const active = tlog.quality === opt.id;
-                          return (
-                            <button key={opt.id}
-                              onClick={()=>setLogs(p=>({
-                                ...p,
-                                [trackDate]:{ ...p[trackDate]||{gfd:false,cats:[],urge:false,triggers:[]},
-                                  quality: active ? null : opt.id }
-                              }))}
-                              style={{ padding:"10px 8px", borderRadius:10,
-                                border:`1px solid ${active?opt.col:C.border}`,
-                                background:active?opt.bg:C.card,
-                                color:active?opt.col:C.muted2,
-                                fontSize:12, fontWeight:active?700:400,
-                                cursor:"pointer", textAlign:"center" }}>
-                              <div style={{ fontWeight:700 }}>{opt.label}</div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
-                </>
-              )}
-
-              <div style={{ height:1, background:C.border, margin:"4px 0 14px" }}/>
-              <div style={base.label}>Did I feel like gambling?</div>
-              <div style={{ display:"flex", gap:8, marginBottom:12 }}>
-                {[true,false].map(val=>(
-                  <button key={String(val)} onClick={()=>setUrge(trackDate,val)}
-                    style={{ flex:1, padding:11, borderRadius:10,
-                      border:`1px solid ${tlog.urge===val?(val?C.purple:C.green):C.border}`,
-                      background:tlog.urge===val?(val?C.purpleDim:C.greenDim):C.card,
-                      color:tlog.urge===val?(val?C.purple:C.green):C.muted2,
-                      fontSize:12, fontWeight:tlog.urge===val?700:400, cursor:"pointer" }}>
-                    {val ? "Yes" : "No"}
+                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:7, marginBottom:14 }}>
+                  {CATEGORIES.map(cat=>{
+                    const active = tlog.cats?.includes(cat.id);
+                    return (
+                      <button key={cat.id} onClick={()=>toggleCat(trackDate,cat.id)}
+                        style={{ padding:"11px 12px", borderRadius:10,
+                          border:`1px solid ${active?C.red:C.border}`,
+                          background:active?"#450a0a":C.card, color:active?C.red:C.muted2,
+                          fontSize:12, fontWeight:active?600:400, cursor:"pointer", textAlign:"left" }}>
+                        {cat.label}
+                      </button>
+                    );
+                  })}
+                  <button onClick={()=>setShowOther(o=>!o)}
+                    style={{ padding:"11px 12px", borderRadius:10,
+                      border:`1px dashed ${showOther?C.purple:C.border}`,
+                      background:showOther?C.purpleDim:C.card, color:showOther?C.purple:C.muted2,
+                      fontSize:12, cursor:"pointer", textAlign:"left" }}>
+                    Other…
                   </button>
-                ))}
-              </div>
-
-              {tlog.urge && (
-                <>
-                  <div style={{ height:1, background:C.border, margin:"4px 0 14px" }}/>
-                  <div style={base.label}>Strength of urge</div>
-                  <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:7, marginBottom:14 }}>
-                    {[
-                      { val:1, label:"1", desc:"Minor",    col:C.green, bg:C.greenDim },
-                      { val:2, label:"2", desc:"Moderate", col:C.amber, bg:C.amberDim },
-                      { val:3, label:"3", desc:"Strong",   col:C.red,   bg:"#450a0a"  },
-                    ].map(opt=>{
-                      const active = tlog.urgeStrength === opt.val;
-                      return (
-                        <button key={opt.val}
-                          onClick={()=>setLogs(p=>({
-                            ...p, [trackDate]:{ ...p[trackDate]||{gfd:false,cats:[],urge:true,triggers:[]},
-                              urgeStrength: active ? null : opt.val }
-                          }))}
-                          style={{ padding:"5px 8px", borderRadius:10,
-                            border:`1px solid ${active?opt.col:C.border}`,
-                            background:active?opt.bg:C.card,
-                            color:active?opt.col:C.muted2,
-                            fontSize:13, fontWeight:active?700:400,
-                            cursor:"pointer", textAlign:"center" }}>
-                          <div style={{ fontWeight:700, fontSize:14 }}>{opt.label}</div>
-                          <div style={{ fontSize:9, opacity:0.8 }}>{opt.desc}</div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div style={base.label}>Triggers</div>
-                  <div style={{ fontSize:10, color:C.muted, marginBottom:6,
-                    textTransform:"uppercase", letterSpacing:"0.5px" }}>Emotional</div>
-                  <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6, marginBottom:12 }}>
-                    {TRIGGERS_EMOTIONAL.map(t=>{
-                      const active = tlog.triggers?.includes(t.id);
-                      return (
-                        <button key={t.id} onClick={()=>toggleTrigger(trackDate,t.id)}
-                          style={{ padding:"9px 12px", borderRadius:9,
-                            border:`1px solid ${active?C.amber:C.border}`,
-                            background:active?C.amberDim:C.card, color:active?C.amber:C.muted2,
-                            fontSize:11, fontWeight:active?600:400, cursor:"pointer", textAlign:"left" }}>
-                          {t.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div style={{ fontSize:10, color:C.muted, marginBottom:6,
-                    textTransform:"uppercase", letterSpacing:"0.5px" }}>Gambling</div>
-                  <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6, marginBottom:14 }}>
-                    {TRIGGERS_GAMBLING.map(t=>{
-                      const active = tlog.triggers?.includes(t.id);
-                      return (
-                        <button key={t.id} onClick={()=>toggleTrigger(trackDate,t.id)}
-                          style={{ padding:"9px 12px", borderRadius:9,
-                            border:`1px solid ${active?C.red:C.border}`,
-                            background:active?"#450a0a":C.card, color:active?C.red:C.muted2,
-                            fontSize:11, fontWeight:active?600:400, cursor:"pointer", textAlign:"left" }}>
-                          {t.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* What stopped me — only when urge=yes but didn't gamble */}
-                  {(!tlog.cats || tlog.cats.length === 0) && (
-                    <>
-                      <div style={{ height:1, background:C.border, margin:"4px 0 14px" }}/>
-                      <div style={base.label}>What stopped me?</div>
-                      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6, marginBottom:14 }}>
-                        {STOPPERS.map(s=>{
-                          const active = tlog.stoppers?.includes(s.id);
-                          return (
-                            <button key={s.id} onClick={()=>toggleStopper(trackDate,s.id)}
-                              style={{ padding:"9px 12px", borderRadius:9,
-                                border:`1px solid ${active?C.green:C.border}`,
-                                background:active?C.greenDim:C.card, color:active?C.green:C.muted2,
-                                fontSize:11, fontWeight:active?600:400, cursor:"pointer", textAlign:"left" }}>
-                              {s.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </>
-                  )}
-                </>
+                </div>
               )}
 
-              {/* Notes — always at bottom, appears once urge is answered */}
-              {tlog.urge !== undefined && tlog.urge !== null && (
-                <>
-                  <div style={{ height:1, background:C.border, margin:"4px 0 14px" }}/>
-                  <div style={base.label}>Notes</div>
-                  <textarea
-                    maxLength={500}
-                    value={localNotes}
-                    onChange={e=>setLocalNotes(e.target.value)}
-                    onBlur={e=>saveNotes(e.target.value)}
-                    placeholder="Add any context or thoughts..."
-                    style={{ width:"100%", minHeight:80, padding:"10px 12px",
-                      background:C.card, border:`1px solid ${C.border}`, borderRadius:10,
-                      color:C.text, fontSize:13, fontFamily:"inherit", resize:"vertical",
-                      outline:"none", lineHeight:1.5 }}
-                  />
-                  <div style={{ fontSize:10, color:C.muted, textAlign:"right", marginTop:4, marginBottom:12 }}>
-                    {localNotes.length} / 500
+              {!tlog.gfd && showOther && (
+                <div style={{ marginBottom:14 }}>
+                  <div style={{ fontSize:10, color:C.muted, marginBottom:6, textTransform:"uppercase", letterSpacing:"0.5px" }}>Pick the type of bet</div>
+                  <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:7 }}>
+                    {allCats.filter(c=>!CATEGORIES.some(x=>x.id===c.id)).map(cat=>(
+                      <button key={cat.id} onClick={()=>addCatFromTrack(trackDate,cat.id)}
+                        style={{ padding:"11px 12px", borderRadius:10, border:`1px solid ${C.border}`,
+                          background:C.card, color:C.muted2, fontSize:12, cursor:"pointer", textAlign:"left" }}>
+                        {cat.label}
+                      </button>
+                    ))}
                   </div>
+                </div>
+              )}
+
+              {pendingRate && (
+                <div style={{ marginBottom:14, padding:12, borderRadius:10, border:`1px solid ${C.border}`, background:C.card }}>
+                  <div style={{ fontSize:12, color:C.text, marginBottom:8 }}>
+                    Daily amount for {(allCats.find(c=>c.id===pendingRate)||{}).label} (optional). Savings count from today.
+                  </div>
+                  <input id="pendingRateInput" type="number" inputMode="decimal" placeholder="e.g. 10"
+                    style={{ width:"100%", padding:"9px 12px", background:C.bg, border:`1px solid ${C.border}`,
+                      borderRadius:8, color:C.text, fontSize:13, marginBottom:8, outline:"none" }}/>
+                  <div style={{ display:"flex", gap:8 }}>
+                    <button onClick={()=>savePendingRate(false)} style={{ flex:1, padding:9, borderRadius:8, border:`1px solid ${C.green}`, background:C.greenDim, color:C.green, fontSize:12, fontWeight:700, cursor:"pointer" }}>Save</button>
+                    <button onClick={()=>savePendingRate(true)} style={{ flex:1, padding:9, borderRadius:8, border:`1px solid ${C.border}`, background:C.card, color:C.muted2, fontSize:12, cursor:"pointer" }}>Skip</button>
+                  </div>
+                </div>
+              )}
+
+              {betDay ? (
+                <>
+                  {divider}
+                  {triggersBlock}
+                  {strengthBlock}
+                  {qualityBlock}
+                  {notesBlock}
+                </>
+              ) : (
+                <>
+                  {divider}
+                  <div style={base.label}>Did I feel like gambling?</div>
+                  <div style={{ display:"flex", gap:8, marginBottom:12 }}>
+                    {[true,false].map(val=>(
+                      <button key={String(val)} onClick={()=>setUrge(trackDate,val)}
+                        style={{ flex:1, padding:11, borderRadius:10,
+                          border:`1px solid ${tlog.urge===val?(val?C.purple:C.green):C.border}`,
+                          background:tlog.urge===val?(val?C.purpleDim:C.greenDim):C.card,
+                          color:tlog.urge===val?(val?C.purple:C.green):C.muted2,
+                          fontSize:12, fontWeight:tlog.urge===val?700:400, cursor:"pointer" }}>
+                        {val ? "Yes" : "No"}
+                      </button>
+                    ))}
+                  </div>
+                  {tlog.urge && (
+                    <>
+                      {divider}
+                      {strengthBlock}
+                      {triggersBlock}
+                      {divider}
+                      {stoppersBlock}
+                    </>
+                  )}
+                  {tlog.urge !== undefined && tlog.urge !== null && notesBlock}
                 </>
               )}
             </>
@@ -1354,11 +1487,11 @@ function App() {
             </div>
           )}
           <button onClick={()=>{
-            const data = JSON.stringify({ app:"aware-v1", exported:TODAY, profile, logs, accounts }, null, 2);
+            const data = JSON.stringify({ app:"aware-v2", exported:TODAY, profile, logs, accounts }, null, 2);
             const blob = new Blob([data], {type:"application/json"});
             const url  = URL.createObjectURL(blob);
             const a    = document.createElement("a");
-            a.href=url; a.download=`aware-v1-backup-${TODAY}.json`; a.click();
+            a.href=url; a.download=`aware-v2-backup-${TODAY}.json`; a.click();
             URL.revokeObjectURL(url);
           }} style={{ width:"100%", marginTop:16, padding:12, borderRadius:12,
             border:`1px solid ${C.border}`, background:C.card, color:C.muted2,
@@ -1371,6 +1504,14 @@ function App() {
           <div style={{ fontSize:10, color:C.muted, marginBottom:14, lineHeight:1.5 }}>
             Changes apply straight away. Past logs are kept.
           </div>
+          {START_DATE < TODAY && (
+            <button onClick={()=>{ setBackfill(true); setTrackDate(START_DATE); setTab("track"); }}
+              style={{ width:"100%", padding:12, borderRadius:12, border:`1px solid ${C.accent}`,
+                background:C.accentDim, color:C.text, fontSize:13, fontWeight:600,
+                cursor:"pointer", marginBottom:18 }}>
+              Fill in past days, step by step
+            </button>
+          )}
           {renderProfileEditor()}
 
           <div style={{ height:1, background:C.border, margin:"6px 0 16px" }}/>
@@ -1406,14 +1547,45 @@ function App() {
     );
   };
 
+  const yesterday  = addDays(TODAY,-1);
+  const bfTotal    = Math.max(0, Math.round((parseDate(yesterday) - parseDate(START_DATE)) / 86400000) + 1);
+  const bfIdx      = Math.max(0, Math.round((parseDate(trackDate) - parseDate(START_DATE)) / 86400000));
+  const bfLast     = trackDate >= yesterday;
+  function bfFinish() { setBackfill(false); setTrackDate(todayKey()); setTab("dashboard"); }
+
   return (
-    <div style={base.app}>
+    <div style={{ ...base.app, paddingBottom: backfill ? 150 : 80 }}>
       {tab==="dashboard" && <DashboardTab/>}
       {tab==="track"     && <TrackTab/>}
       {tab==="progress"  && <ProgressTab/>}
       {tab==="history"   && <HistoryTab/>}
       {tab==="accounts"  && <AccountsTab/>}
       {tab==="savings"   && SavingsTab()}
+      {backfill ? (
+        <div style={{ ...base.nav, flexDirection:"column", padding:"10px 16px 14px", gap:8 }}>
+          <div style={{ fontSize:11, color:C.muted2, textAlign:"center" }}>
+            Filling in past days · day {Math.min(bfIdx+1, bfTotal)} of {bfTotal}
+          </div>
+          <div style={{ display:"flex", gap:8 }}>
+            {trackDate > START_DATE && (
+              <button onClick={()=>setTrackDate(addDays(trackDate,-1))}
+                style={{ flex:1, padding:12, borderRadius:12, border:`1px solid ${C.border}`,
+                  background:C.card, color:C.muted2, fontSize:13, fontWeight:600, cursor:"pointer" }}>
+                ← Previous
+              </button>
+            )}
+            <button onClick={()=>{ if (bfLast) bfFinish(); else setTrackDate(addDays(trackDate,1)); }}
+              style={{ flex:1, padding:12, borderRadius:12, border:"none",
+                background:C.accent, color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer" }}>
+              {bfLast ? "Finish →" : "Next day →"}
+            </button>
+          </div>
+          <button onClick={bfFinish}
+            style={{ background:"none", border:"none", color:C.muted, fontSize:11, cursor:"pointer" }}>
+            Skip for now
+          </button>
+        </div>
+      ) : (
       <nav style={base.nav}>
         {NAV_ITEMS.map(({id,label,icon})=>{
           const off = id==="savings" && savingsMode==="off";
@@ -1426,6 +1598,7 @@ function App() {
           );
         })}
       </nav>
+      )}
     </div>
   );
 }
